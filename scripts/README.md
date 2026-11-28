@@ -5,6 +5,8 @@
 | 파일 | 역할 |
 | --- | --- |
 | run_robot.py | 공식 양팔 operation(무카메라)·연습·기록·정책 추론; 카메라 모드 3영상, 선택적 paired 기록 4영상 표시 |
+| infer_policy.py | 모델 목록, 로컬 우선 준비, 장치 없는 검사, 공식 단일 작업 추론 |
+| infer_w14.py | 기존 W14 명령을 공통 추론기에 전달 |
 | preview_cameras.py | 카메라 전용 브라우저 미리보기 |
 | check_config.py | 실제 공개 장치 예시·기록 설정의 장치 연결 없는 검사 |
 | check_git_hygiene.py | Git 제외 규칙·추적 상태·공개 파일의 인증정보 패턴·문서 링크 검사 |

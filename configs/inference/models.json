@@ -1,0 +1,330 @@
+{
+  "default_model": "beverage-best-20261128",
+  "defaults": {
+    "duration_s": 100,
+    "fps": 30,
+    "device": "cuda",
+    "wrist_fourcc": "MJPG"
+  },
+  "tasks": {
+    "coffee": "Pour coffee powder from the red-lidded container into the cup.",
+    "matcha": "Pour green tea latte powder from the green-lidded container into the cup.",
+    "water": "Pour water into the cup.",
+    "insert": "Pick up the muddler and lower it into the cup.",
+    "retrieve": "Lift the muddler out of the cup and return it to its holder."
+  },
+  "datasets": {
+    "so101_powder_masked_150": {
+      "repo_type": "dataset",
+      "repo_id": "lmsforAI/so101_powder_masked_150",
+      "revision": "f1a000c5f2f541ec2641c2549cb25e9d3d8b66e6",
+      "local_dirs": [
+        "outputs/w14_models/so101_powder_masked_150/f1a000c5f2f541ec2641c2549cb25e9d3d8b66e6",
+        "data/merged/powder_coffee_matcha_board_20261121_150/masked"
+      ]
+    },
+    "so101_water_unmasked_100": {
+      "repo_type": "dataset",
+      "repo_id": "lmsforAI/so101_water_unmasked_100",
+      "revision": "4f315976cc53668f45ed006b0aed234d3fdeca44",
+      "local_dirs": [
+        "outputs/w14_models/so101_water_unmasked_100/4f315976cc53668f45ed006b0aed234d3fdeca44",
+        "data/merged/water_coffee_matcha_board_20261121_100/raw"
+      ]
+    },
+    "so101_water_masked_100": {
+      "repo_type": "dataset",
+      "repo_id": "lmsforAI/so101_water_masked_100",
+      "revision": "2e545742789aa85da01b95888cdc7837163ce9d7",
+      "local_dirs": [
+        "outputs/w14_models/so101_water_masked_100/2e545742789aa85da01b95888cdc7837163ce9d7",
+        "data/merged/water_coffee_matcha_board_20261121_100/masked"
+      ]
+    },
+    "so101_muddler_insert_p1_coffee30_matcha20_20261124_masked": {
+      "repo_type": "dataset",
+      "repo_id": "lmsforAI/so101_muddler_insert_p1_coffee30_matcha20_20261124_masked",
+      "revision": "72742e8ea5a059daf49e541c08b5004bc7d8fa4d",
+      "local_dirs": [
+        "outputs/w14_models/so101_muddler_insert_p1_coffee30_matcha20_20261124_masked/72742e8ea5a059daf49e541c08b5004bc7d8fa4d",
+        "data/merged/muddler_p1_coffee30_matcha20_20261124/insert/masked"
+      ]
+    },
+    "so101_muddler_retrieve_p1_coffee30_matcha20_20261124_masked": {
+      "repo_type": "dataset",
+      "repo_id": "lmsforAI/so101_muddler_retrieve_p1_coffee30_matcha20_20261124_masked",
+      "revision": "b1687b4943d6fe7c4c8b02a689f67e53ef8c4e85",
+      "local_dirs": [
+        "outputs/w14_models/so101_muddler_retrieve_p1_coffee30_matcha20_20261124_masked/b1687b4943d6fe7c4c8b02a689f67e53ef8c4e85",
+        "data/merged/muddler_p1_coffee30_matcha20_20261124/retrieve/masked"
+      ]
+    },
+    "so101_powder_coffee_v2_merged35_20261019": {
+      "repo_type": "dataset",
+      "repo_id": "lmsforAI/so101_powder_coffee_v2_merged35_20261019",
+      "revision": "d044f10904c094370add1abdbc0eb5ae2b0ab502",
+      "local_dirs": [
+        "data/lerobot/lmsforAI/so101_powder_coffee_v2_merged35_20261019/merged"
+      ]
+    },
+    "so101_powder_greentea_v2_merged35_20261019": {
+      "repo_type": "dataset",
+      "repo_id": "lmsforAI/so101_powder_greentea_v2_merged35_20261019",
+      "revision": "f63e0b1d70f93df3a5eea6ac4c18a62e643a5fcc",
+      "local_dirs": [
+        "data/lerobot/lmsforAI/so101_powder_greentea_v2_merged35_20261019/merged"
+      ]
+    },
+    "so101_water_v2_merged54_20261020": {
+      "repo_type": "dataset",
+      "repo_id": "lmsforAI/so101_water_v2_merged54_20261020",
+      "revision": "fe4c0855ef99785b3b89567828b520b6833b3bb0",
+      "local_dirs": [
+        "data/lerobot/lmsforAI/so101_water_v2_merged54_20261020/merged"
+      ]
+    },
+    "so101_muddler_insert_p1_merged50_20261109_masked": {
+      "repo_type": "dataset",
+      "repo_id": "lmsforAI/so101_muddler_insert_p1_merged50_20261109_masked",
+      "revision": "b6736f38109b08b912dbed7642a5eb8df1f7b6a8",
+      "local_dirs": [
+        "data/merged/muddler_p1_merged50_20261109/insert/masked"
+      ]
+    },
+    "so101_muddler_retrieve_p1_merged50_20261109_masked": {
+      "repo_type": "dataset",
+      "repo_id": "lmsforAI/so101_muddler_retrieve_p1_merged50_20261109_masked",
+      "revision": "ba4326800e64a54d1ac597edb0fbe58ac3350a06",
+      "local_dirs": [
+        "data/merged/muddler_p1_merged50_20261109/retrieve/masked"
+      ]
+    }
+  },
+  "backbones": {
+    "smolvlm2": {
+      "repo_id": "HuggingFaceTB/SmolVLM2-500M-Video-Instruct",
+      "revision": "7b375e1b73b11138ff12fe22c8f2822d8fe03467",
+      "local_dirs": [
+        "outputs/w14_models/SmolVLM2-500M-Video-Instruct/7b375e1b73b11138ff12fe22c8f2822d8fe03467",
+        "models/SmolVLM2-500M-Video-Instruct"
+      ],
+      "files": {
+        "added_tokens.json": "74135b8664b56088c0006f1c8e848d79a8eba003411f72ebf1dc2ee96227be3a",
+        "chat_template.json": "b585e3598909a5687f9f9d738d35223724dedef256b9b274e1cbfb32b13c74bf",
+        "config.json": "ea6bc1237e96247f6258de3e202e2e62b93d6f386dc47e7b36b5588bf3a15e17",
+        "generation_config.json": "34835060c9f0f74d1acb456cc72ca32746d3843d9eb5f578f9cbffac1d2eb840",
+        "merges.txt": "0b54e8aa4e53d5383e2e4bc635a56b43f9647f7b13832d5d9ecd8f82dac4f510",
+        "preprocessor_config.json": "149e315d9410368e5491455bb06e0f763426e9e56cca731c13b24404a29b6374",
+        "processor_config.json": "f3ad45028447b3562b4752be0d5916d6806c1ef589091a469608dcf0faa1737c",
+        "special_tokens_map.json": "2dfea2a426162316ff1567c82bc6d36d9690cd9f90455f075c77daca78b45c60",
+        "tokenizer.json": "5ece781dc8d2b2f3e2f289ca0ae50b17cfc27dd27bfe7971bb8241e0b964331a",
+        "tokenizer_config.json": "dd9ce2ab89a3dd881bd9378f1a79b943a064b9275a7e1706d5b7b47b68977913",
+        "vocab.json": "82b84012e3add4d01d12ba14442026e49b8cbbaead1f79ecf3d919784f82dc79"
+      }
+    }
+  },
+  "models": {
+    "beverage-best-20261128": {
+      "source": {
+        "kind": "hub",
+        "repo_id": "2chan/beverage-smolvla-20261128-best",
+        "revision": "d68c533b15f6f0a2a889cb9044d93d09253d6a4e",
+        "local_dirs": [
+          "outputs/rollout_20261128/beverage-smolvla-20261128-best/runtime",
+          "models/beverage-smolvla-20261128-best/runtime",
+          "models/beverage-smolvla-20261128-best/original"
+        ],
+        "files": {
+          "config.json": "8ad887e747e1fb7d65e15f158486d896d20b1e3a0dee647894d917fb08fca23d",
+          "model.safetensors": "b476f28cb0589bb755ae2d46272bc4f35f66876d417491462c9ef53388195046",
+          "policy_preprocessor.json": "f949ed5d436727fc8233ed843597035e48a3aab4665231aa67d57664287b9c97",
+          "policy_postprocessor.json": "4381f88cb5394d668aeeb3fea5543679376aef88959c237a296a8474a8de6460",
+          "policy_preprocessor_step_5_normalizer_processor.safetensors": "02f2e0600bead7ebbba2d46444763fe5b609fe9a935debdf9044984be6ee598c",
+          "policy_postprocessor_step_0_unnormalizer_processor.safetensors": "293afd0d30ecee1206497cac694fe25f46f274559756fd12bd9552158a72d1d9"
+        },
+        "adapted_config_sha256": "2faa0a1525377ebf741362b519d7253c35536e2e9769fc692ecac46caaf57f1c"
+      },
+      "backbone": "smolvlm2",
+      "tasks": {
+        "coffee": {
+          "dataset": "so101_powder_coffee_v2_merged35_20261019",
+          "top": "gray-floor-masked"
+        },
+        "matcha": {
+          "dataset": "so101_powder_greentea_v2_merged35_20261019",
+          "top": "gray-floor-masked"
+        },
+        "water": {
+          "dataset": "so101_water_v2_merged54_20261020",
+          "top": "gray-floor-masked"
+        },
+        "insert": {
+          "dataset": "so101_muddler_insert_p1_merged50_20261109_masked",
+          "top": "masked"
+        },
+        "retrieve": {
+          "dataset": "so101_muddler_retrieve_p1_merged50_20261109_masked",
+          "top": "masked"
+        }
+      },
+      "note": "Trial instructions and masked top-view references are from the author's earlier five-task policy. The new checkpoint's exact training inputs are unconfirmed."
+    },
+    "w14-01": {
+      "source": {
+        "kind": "archive",
+        "repo_type": "dataset",
+        "repo_id": "Taem22n/matcha_w14_261125_01",
+        "revision": "b7650346111000b007bbc070db3915c552254e82",
+        "local_dirs": [
+          "outputs/w14_models/matcha_w14_261125_01/b7650346111000b007bbc070db3915c552254e82/runtime"
+        ],
+        "archive_file": "w14_261125_01.7z",
+        "archive_sha256": "d9924705ece086d3e24f052aaa11f8bfb23da2ee2d1170ee259eda209a241f11",
+        "archive_paths": [
+          "outputs/w14_models/matcha_w14_261125_01/w14_261125_01.7z"
+        ],
+        "member_dir": "pretrained_model",
+        "files": {
+          "config.json": "902992cb9cddaf197bac8dc44034d41b0e9ceb0509f1080bd217b92d15bb5289",
+          "model.safetensors": "8161a30690761d2a262aa595058a2874b8ceaa0bb129c8d971cd04366e11af6e",
+          "policy_preprocessor.json": "37750f1c08a2893204de6dfd2df3d663632758eece12865e79710a1a5ee06614",
+          "policy_postprocessor.json": "4381f88cb5394d668aeeb3fea5543679376aef88959c237a296a8474a8de6460",
+          "policy_preprocessor_step_5_normalizer_processor.safetensors": "20b1a2e48eba5d5086fad74ec0f3cdba1d41dcc7db3146e2bb30987bb95c1d92",
+          "policy_postprocessor_step_0_unnormalizer_processor.safetensors": "20b1a2e48eba5d5086fad74ec0f3cdba1d41dcc7db3146e2bb30987bb95c1d92"
+        },
+        "adapted_config_sha256": "4b5bf06cf92bf82e17f04d870cdf49c51e625887e994b9aab783912cf75da000"
+      },
+      "backbone": "smolvlm2",
+      "tasks": {
+        "coffee": {
+          "dataset": "so101_powder_masked_150",
+          "top": "masked"
+        },
+        "matcha": {
+          "dataset": "so101_powder_masked_150",
+          "top": "masked"
+        },
+        "water": {
+          "dataset": "so101_water_unmasked_100",
+          "top": "raw"
+        },
+        "insert": {
+          "dataset": "so101_muddler_insert_p1_coffee30_matcha20_20261124_masked",
+          "top": "masked"
+        },
+        "retrieve": {
+          "dataset": "so101_muddler_retrieve_p1_coffee30_matcha20_20261124_masked",
+          "top": "masked"
+        }
+      },
+      "trial_tasks": [
+        "coffee",
+        "matcha",
+        "water"
+      ]
+    },
+    "w14-02": {
+      "source": {
+        "kind": "archive",
+        "repo_type": "dataset",
+        "repo_id": "Taem22n/w14_261125_02",
+        "revision": "a98ade1c252ec0b0cd9daaa855eb9647432c3a7c",
+        "local_dirs": [
+          "outputs/w14_models/w14_261125_02/a98ade1c252ec0b0cd9daaa855eb9647432c3a7c/runtime"
+        ],
+        "archive_file": "w14_261125_02.7z",
+        "archive_sha256": "eb68bbd392c9a81afc269881c291822bf6bc691cc067bb962648a4f6433f87e6",
+        "archive_paths": [
+          "outputs/w14_models/w14_261125_02/w14_261125_02.7z"
+        ],
+        "member_dir": "pretrained_model",
+        "files": {
+          "config.json": "3477a4f093ca356b962014cc28118e4e91a9d5c0d779247f37162ab788e526c2",
+          "model.safetensors": "6d8335d31a14db0104d2fc63ed42209070741e788584dd72f81e6c1d2f33b8ea",
+          "policy_preprocessor.json": "37750f1c08a2893204de6dfd2df3d663632758eece12865e79710a1a5ee06614",
+          "policy_postprocessor.json": "4381f88cb5394d668aeeb3fea5543679376aef88959c237a296a8474a8de6460",
+          "policy_preprocessor_step_5_normalizer_processor.safetensors": "8ca9ca690b6acf521dd732e43b61551da82a247ffec1891ac989b156e2cf70b8",
+          "policy_postprocessor_step_0_unnormalizer_processor.safetensors": "8ca9ca690b6acf521dd732e43b61551da82a247ffec1891ac989b156e2cf70b8"
+        },
+        "adapted_config_sha256": "4b5bf06cf92bf82e17f04d870cdf49c51e625887e994b9aab783912cf75da000"
+      },
+      "backbone": "smolvlm2",
+      "tasks": {
+        "coffee": {
+          "dataset": "so101_powder_masked_150",
+          "top": "masked"
+        },
+        "matcha": {
+          "dataset": "so101_powder_masked_150",
+          "top": "masked"
+        },
+        "water": {
+          "dataset": "so101_water_unmasked_100",
+          "top": "raw"
+        },
+        "insert": {
+          "dataset": "so101_muddler_insert_p1_coffee30_matcha20_20261124_masked",
+          "top": "masked"
+        },
+        "retrieve": {
+          "dataset": "so101_muddler_retrieve_p1_coffee30_matcha20_20261124_masked",
+          "top": "masked"
+        }
+      },
+      "trial_tasks": [
+        "coffee",
+        "matcha",
+        "water"
+      ]
+    },
+    "w14-03": {
+      "source": {
+        "kind": "archive",
+        "repo_type": "dataset",
+        "repo_id": "Taem22n/matcha_w14_261125_03",
+        "revision": "500c2d6d06b214f60a5b25877094366e631f348e",
+        "local_dirs": [
+          "outputs/w14_models/matcha_w14_261125_03/500c2d6d06b214f60a5b25877094366e631f348e/runtime"
+        ],
+        "archive_file": "w14_261125_03.7z",
+        "archive_sha256": "197bf4c0124881a03cd3f3ea8d3ca72e9074fd86f5be3e93c9ad4fd7d3e77ef4",
+        "archive_paths": [
+          "outputs/w14_models/matcha_w14_261125_03/w14_261125_03.7z"
+        ],
+        "member_dir": "",
+        "files": {
+          "config.json": "77729b7493c94565eadb2cd5d901b6ed9b1dbf835a335d1a2313ffe2d4b7f23b",
+          "model.safetensors": "744f65e5926d1efc73523c4073957e884aaac631cb2cae1a2cc79b40e41f4c98",
+          "policy_preprocessor.json": "37750f1c08a2893204de6dfd2df3d663632758eece12865e79710a1a5ee06614",
+          "policy_postprocessor.json": "4381f88cb5394d668aeeb3fea5543679376aef88959c237a296a8474a8de6460",
+          "policy_preprocessor_step_5_normalizer_processor.safetensors": "ad254f9588bcf8c977f639176142f36228e4c54acbfa4e949df2ec49646d6ec4",
+          "policy_postprocessor_step_0_unnormalizer_processor.safetensors": "ad254f9588bcf8c977f639176142f36228e4c54acbfa4e949df2ec49646d6ec4"
+        },
+        "adapted_config_sha256": "aeba36a46bbc4fcfc65363e235b0f1b91874a5535a3c794f1d478b7aceacaa49"
+      },
+      "backbone": "smolvlm2",
+      "tasks": {
+        "coffee": {
+          "dataset": "so101_powder_masked_150",
+          "top": "masked"
+        },
+        "matcha": {
+          "dataset": "so101_powder_masked_150",
+          "top": "masked"
+        },
+        "water": {
+          "dataset": "so101_water_masked_100",
+          "top": "masked"
+        },
+        "insert": {
+          "dataset": "so101_muddler_insert_p1_coffee30_matcha20_20261124_masked",
+          "top": "masked"
+        },
+        "retrieve": {
+          "dataset": "so101_muddler_retrieve_p1_coffee30_matcha20_20261124_masked",
+          "top": "masked"
+        }
+      }
+    }
+  }
+}
