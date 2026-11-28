@@ -118,12 +118,18 @@ def discover_models(extra):
 
 def run_console_session(log_path, args):
     """Run the existing CLI in this console, retaining Ctrl+C and normal teardown."""
+    def console_text(stream, value):
+        encoding = getattr(stream, "encoding", None)
+        if encoding is None:
+            return value
+        return value.encode(encoding, errors="backslashreplace").decode(encoding)
+
     class Tee:
         def __init__(self, original, logfile):
             self.original, self.logfile = original, logfile
 
         def write(self, value):
-            self.original.write(value)
+            self.original.write(console_text(self.original, value))
             if not self.logfile.closed:
                 self.logfile.write(value)
                 self.logfile.flush()
@@ -161,7 +167,7 @@ def run_console_session(log_path, args):
             sys.stdout, sys.stderr = stdout, stderr
     # Keep the console readable, and prevent starting a second session until dismissed.
     try:
-        input("장치 연결 해제 로그를 확인한 뒤 Enter를 눌러 콘솔을 닫으십시오. ")
+        input(console_text(stdout, "장치 연결 해제 로그를 확인한 뒤 Enter를 눌러 콘솔을 닫으십시오. "))
     except (EOFError, KeyboardInterrupt):
         pass
     return exit_code

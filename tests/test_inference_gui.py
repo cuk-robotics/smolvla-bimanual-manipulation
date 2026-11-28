@@ -1,5 +1,6 @@
 """Verify launcher boundaries without opening ports, cameras, or a real rollout."""
 import importlib.util
+import io
 import json
 from pathlib import Path
 import sys
@@ -70,6 +71,18 @@ class InferenceGUICommandTests(unittest.TestCase):
             self.assertEqual(run.call_args.args[0], str(ROOT / "scripts/run_robot.py"))
             # logging.shutdown may retain this stream after its log file closes.
             streams[0].flush()
+
+    def test_legacy_console_encoding_keeps_utf8_log_and_shutdown(self):
+        with tempfile.TemporaryDirectory() as directory, \
+                io.TextIOWrapper(io.BytesIO(), encoding="cp1252") as console, \
+                patch.object(MODULE.sys, "stdout", console), patch.object(MODULE.sys, "stderr", console), \
+                patch.object(MODULE.sys, "argv", []), patch.object(MODULE.runpy, "run_path", side_effect=KeyboardInterrupt), \
+                patch("builtins.input", return_value="") as dismiss:
+            logfile = Path(directory) / "rollout.log"
+            self.assertEqual(MODULE.run_console_session(logfile, ["infer"]), 130)
+            self.assertIn("Ctrl+C 종료 요청이 처리되었습니다.", logfile.read_text(encoding="utf-8"))
+            self.assertIn(b"Ctrl+C", console.buffer.getvalue())
+            dismiss.call_args.args[0].encode("cp1252")
 
 
 @unittest.skipUnless(importlib.util.find_spec("tkinter"), "Tkinter is not installed")
