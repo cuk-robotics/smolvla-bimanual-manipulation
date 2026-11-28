@@ -14,5 +14,5 @@ if not exist "configs\local\powder_train_5070ti\train_config.json" (
 set "HF_DATASETS_CACHE=%CD%\outputs\inference_matcha_w6_preflight\dataset_cache"
 set "HF_HUB_OFFLINE=1"
 set "TRANSFORMERS_OFFLINE=1"
-"%CUK_ROBOTICS_PYTHON%" -m lerobot.scripts.lerobot_train --config_path=configs/local/powder_train_5070ti/train_config.json %*
+"%CUK_ROBOTICS_PYTHON%" scripts/run_training.py --config_path=configs/local/powder_train_5070ti/train_config.json %*
 exit /b %ERRORLEVEL%

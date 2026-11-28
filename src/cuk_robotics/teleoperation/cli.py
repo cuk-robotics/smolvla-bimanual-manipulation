@@ -150,6 +150,9 @@ def main():
     if options.mode == "practice" and options.wrist_fourcc is None:
         options.wrist_fourcc = "MJPG"
     BASE = options.project_root.resolve()
+    if options.mode in ("record", "infer"):
+        from cuk_robotics.video_runtime import configure_video_runtime
+        configure_video_runtime(BASE)
     if options.top_overlay is not None and (options.mode != "record" or not options.raw_top_input):
         parser.error("--top-overlay requires record and --raw-top-input. Set OBS virtual camera to the unmasked scene first.")
     if options.raw_top_input and options.top_overlay is None:
