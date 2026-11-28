@@ -169,60 +169,6 @@
       },
       "note": "Trial instructions and masked top-view references are from the author's earlier five-task policy. The new checkpoint's exact training inputs are unconfirmed."
     },
-    "w14-01": {
-      "source": {
-        "kind": "archive",
-        "repo_type": "dataset",
-        "repo_id": "Taem22n/matcha_w14_261125_01",
-        "revision": "b7650346111000b007bbc070db3915c552254e82",
-        "local_dirs": [
-          "outputs/w14_models/matcha_w14_261125_01/b7650346111000b007bbc070db3915c552254e82/runtime"
-        ],
-        "archive_file": "w14_261125_01.7z",
-        "archive_sha256": "d9924705ece086d3e24f052aaa11f8bfb23da2ee2d1170ee259eda209a241f11",
-        "archive_paths": [
-          "outputs/w14_models/matcha_w14_261125_01/w14_261125_01.7z"
-        ],
-        "member_dir": "pretrained_model",
-        "files": {
-          "config.json": "902992cb9cddaf197bac8dc44034d41b0e9ceb0509f1080bd217b92d15bb5289",
-          "model.safetensors": "8161a30690761d2a262aa595058a2874b8ceaa0bb129c8d971cd04366e11af6e",
-          "policy_preprocessor.json": "37750f1c08a2893204de6dfd2df3d663632758eece12865e79710a1a5ee06614",
-          "policy_postprocessor.json": "4381f88cb5394d668aeeb3fea5543679376aef88959c237a296a8474a8de6460",
-          "policy_preprocessor_step_5_normalizer_processor.safetensors": "20b1a2e48eba5d5086fad74ec0f3cdba1d41dcc7db3146e2bb30987bb95c1d92",
-          "policy_postprocessor_step_0_unnormalizer_processor.safetensors": "20b1a2e48eba5d5086fad74ec0f3cdba1d41dcc7db3146e2bb30987bb95c1d92"
-        },
-        "adapted_config_sha256": "4b5bf06cf92bf82e17f04d870cdf49c51e625887e994b9aab783912cf75da000"
-      },
-      "backbone": "smolvlm2",
-      "tasks": {
-        "coffee": {
-          "dataset": "so101_powder_masked_150",
-          "top": "masked"
-        },
-        "matcha": {
-          "dataset": "so101_powder_masked_150",
-          "top": "masked"
-        },
-        "water": {
-          "dataset": "so101_water_unmasked_100",
-          "top": "raw"
-        },
-        "insert": {
-          "dataset": "so101_muddler_insert_p1_coffee30_matcha20_20261124_masked",
-          "top": "masked"
-        },
-        "retrieve": {
-          "dataset": "so101_muddler_retrieve_p1_coffee30_matcha20_20261124_masked",
-          "top": "masked"
-        }
-      },
-      "trial_tasks": [
-        "coffee",
-        "matcha",
-        "water"
-      ]
-    },
     "w14-02": {
       "source": {
         "kind": "archive",

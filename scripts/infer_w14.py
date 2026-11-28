@@ -10,7 +10,7 @@ CACHE = ROOT / "outputs/w14_models"
 _backbone = _catalog["backbones"]["smolvlm2"]
 BACKBONE = ROOT / _backbone["local_dirs"][0]
 MODELS = {}
-for _number in ("01", "02", "03"):
+for _number in ("02", "03"):
     _source = _catalog["models"][f"w14-{_number}"]["source"]
     MODELS[_number] = (_source["repo_id"].split("/", 1)[1], _source["revision"], _source["archive_sha256"])
 
