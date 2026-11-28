@@ -45,6 +45,7 @@ python scripts/run_robot.py record --validate-only
 | 팀원용 다운로드 화면 | [가루](docs/dataset-library.html) · [물](docs/water-dataset-library.html) · [젓기](docs/stir-dataset-library.html) |
 | 장치·카메라 문제 | [안전](docs/safety.md) · [문제 해결](docs/troubleshooting.md) |
 | 기존 학습·추론·평가 | [학습](docs/training.md) · [추론](docs/inference.md) · [평가](docs/evaluation.md) |
+| 로컬 정책의 모델·작업 선택 GUI | [추론 GUI](docs/inference.md#inference-gui) |
 | 구조·의존성·공유 범위 | [아키텍처](docs/architecture.md) · [의존성](docs/dependencies.md) · [저장소 관리](docs/repository.md) |
 
 PC 전용 복사 명령과 과거 실험 기록은 Git 제외 `docs/local/`에 보관합니다. 새 clone에는 포함되지 않습니다.

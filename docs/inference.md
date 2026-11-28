@@ -75,3 +75,26 @@ python scripts/run_robot.py infer --policy-path $policyPath --dataset-root $data
 해당 모델 경로·revision·측정 로그와 PC별 복사 명령은 Git 제외 `docs/local/inference.md`, `docs/local/inference-commands.html`에 보관합니다. 새 clone에서 모델이 준비되어 있다고 가정하지 않습니다.
 
 `scripts/windows/infer_beverage.bat`는 과거 matcha/tkpota와 powder/water를 선택하는 별도 편의 파일입니다. **현재 코드상 `--no-target-limit --return-to-initial-position`을 기본 전달**하므로 위 직접 명령과 조건이 다릅니다. 새 젓기 정책 선택기나 전체 제조 실행기가 아닙니다.
+
+<a id="inference-gui"></a>
+## 로컬 추론 GUI
+
+Tkinter GUI에서 모델 폴더와 가루 3종·물 붓기·젓기 중 한 작업을 선택하고, 환경 점검·PowerShell 명령 복사·별도 콘솔 실행을 사용할 수 있습니다. 아래 명령은 **CMD·PowerShell 공통**이며 준비된 로봇 Python 환경에서 실행합니다. GUI를 여는 것만으로 장치를 연결하지 않습니다.
+
+```text
+python scripts/inference_gui.py
+```
+
+Windows 편의 실행 파일은 `scripts/windows/inference_gui.bat`입니다. 기존 배치 파일과 같은 로봇 Python 기본 경로를 사용하며, 다른 환경은 `CUK_ROBOTICS_PYTHON`으로 지정합니다. GUI 안에서도 Python 실행 파일을 선택할 수 있습니다.
+
+1. `config.json`, 가중치, 전후처리 파일이 있는 **정책 폴더**를 선택합니다. `models/`의 정책과 로컬 저장 목록을 표시하며 다른 폴더는 직접 선택할 수 있습니다. 모든 모델이 다섯 작업을 학습했다고 가정하지 않습니다.
+2. 작업별 학습 문장과 검증용 데이터셋 경로를 확인합니다. 가루 3종·물은 해당 통합본의 `merged/`, 젓기는 `data/merged/lmsforAI/so101_stir_merged50_20261031_masked/`가 기본값입니다. 데이터가 다른 위치에 있으면 선택합니다.
+3. **환경 점검**은 선택한 Python의 주요 패키지 import·CUDA 가용성과 기존 `infer --validate-only`를 검사합니다. 장치 연결·가중치 로딩·실제 영상 검사는 수행하지 않습니다. 실패하면 결과 탭과 출력 로그를 확인합니다.
+4. 학습 조건과 같은 OBS 출력, 시작 자세·베이스 고정·양팔 주변 공간을 확인하고 준비 확인란을 선택합니다. 통과한 설정의 실행 버튼이 활성화됩니다. Python·정책·작업·데이터셋·실행 옵션을 바꾸면 다시 점검해야 하며, 검사 후 하드웨어 설정·보정·정책 파일이 변경돼도 실행을 거부합니다.
+5. **선택 작업 실행**은 기존 `scripts/run_robot.py infer`를 별도 콘솔에서 실행합니다. 실제 양팔 구동이며 저장·업로드는 없습니다. 종료할 때 해당 콘솔에서 Ctrl+C를 누르고 공식 장치 해제 로그를 확인한 뒤 Enter로 콘솔을 닫습니다. 콘솔의 닫기 버튼·강제 종료는 정상 해제를 보장하지 않습니다.
+
+기본값은 100초·30 FPS·CUDA·기존 상대 목표 차이 제한 유지·자동 복귀 없음입니다. 제한 해제·종료 복귀는 별도로 선택합니다. 복사한 실행 명령도 실제 구동 명령이므로 같은 준비가 필요하며, 검사 명령 복사에는 `--validate-only`가 붙습니다. GUI는 다섯 단계를 자동 연결하지 않습니다.
+
+젓기 기본 데이터는 마스크 top 영상입니다. 현재 `infer`는 `record` 전용 `--top-overlay`를 지원하지 않으므로, **OBS 가상 카메라의 출력 장면 자체를 학습과 같은 마스크 장면으로 맞춥니다.** OBS 미리보기와 가상 카메라의 고정 출력 장면은 다를 수 있습니다. GUI가 OBS를 조작하거나 실제 마스크 일치를 자동 판정하지 않습니다.
+
+선택값은 Git 제외 `configs/local/inference_gui.json`, 점검·추론의 Python 출력 로그는 실행별 `outputs/inference_gui/` 아래에 저장합니다. GUI는 패키지 설치·업그레이드, 보정값·하드웨어 설정 변경을 수행하지 않습니다. 장치별 실물 준비 절차는 [안전 안내](safety.md)를 따릅니다.

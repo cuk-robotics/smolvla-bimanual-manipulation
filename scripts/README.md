@@ -8,6 +8,7 @@
 | infer_policy.py | 모델 목록, 로컬 우선 준비, 장치 없는 검사, 공식 단일 작업 추론 |
 | infer_w14.py | 기존 W14 명령을 공통 추론기에 전달 |
 | preview_cameras.py | 카메라 전용 브라우저 미리보기 |
+| inference_gui.py | 로컬 모델·작업 선택, 장치 없는 점검, 명령 복사, 별도 콘솔 실행 |
 | check_config.py | 실제 공개 장치 예시·기록 설정의 장치 연결 없는 검사 |
 | check_git_hygiene.py | Git 제외 규칙·추적 상태·공개 파일의 인증정보 패턴·문서 링크 검사 |
 | export_top_variant.py | 종료된 4영상 수집본에서 raw 또는 masked 3영상 사본 생성·검사 |
@@ -20,6 +21,7 @@
 | run_training.py | 선택적 Windows FFmpeg DLL을 초기화하고 공식 LeRobot 학습을 시작 |
 | windows/train_powder.bat | 현재 PC의 로컬 가루 warm-start 설정으로 공식 LeRobot 학습 실행 |
 | windows/infer_beverage.bat | 2026-10-08 전달받은 matcha/tkpota 모델과 가루/물 작업을 선택해 기존 infer 실행 |
+| windows/inference_gui.bat | 준비된 로봇 Python으로 추론 GUI 실행 |
 
 프로젝트 루트에서 실행합니다. 자세한 방법은 [실행 안내](../docs/operations.md)에 정리했습니다.
 
