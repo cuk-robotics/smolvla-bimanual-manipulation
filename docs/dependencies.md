@@ -47,3 +47,11 @@ python -m pip install -e ".[robotics]" -c requirements/constraints-windows.txt
 upstream 설치 파일을 수정하거나 LeRobot 소스를 프로젝트로 복사하지 않습니다.
 
 설치 근거: [LeRobot 설치 문서](https://huggingface.co/docs/lerobot/installation).
+
+## Windows TorchCodec와 FFmpeg 호환
+
+2026-11-19 이 PC에서 PyTorch 2.11.0+cu128·TorchCodec 0.11.1+cpu와 FFmpeg 9.0.2의 조합에서 DLL 로딩 실패를 확인했습니다. 설치된 TorchCodec은 FFmpeg 4~8용 라이브러리를 순서대로 찾습니다. [해당 버전의 공식 설치 안내](https://github.com/meta-pytorch/torchcodec/tree/v0.11.1#installing-torchcodec).
+
+기존 환경을 변경하지 않고 별도 FFmpeg 8.1.2 공유 라이브러리를 준비했습니다. Windows에서는 선택적 `configs/local/video_runtime.json`의 `ffmpeg_bin_dir`를 `os.add_dll_directory()`로 등록합니다. 로봇의 record/infer와 `scripts/run_training.py`에 적용하며, 학습 진입점은 Windows DataLoader의 자식 프로세스에서도 이를 초기화합니다. 설치된 LeRobot·TorchCodec 소스는 수정하지 않습니다.
+
+설정이 없거나 Windows가 아니면 이 초기화는 수행하지 않습니다. 설정한 DLL 폴더가 없으면 경로 오류를 표시합니다. 런타임 위치·실측 결과·검증 로그는 Git 제외 `docs/local/torchcodec-20261119.md`에 기록했습니다. 새 PC에서는 해당 환경의 TorchCodec/PyTorch/FFmpeg 호환성을 별도로 확인합니다.
