@@ -48,6 +48,12 @@ record는 녹화·재배치·재녹화·종료 단계를 표시합니다. 모터
 python scripts/run_robot.py record --verbose-target-warnings --validate-only
 ```
 
+## 모터 연결 검사에서 모든 ID가 무응답
+
+`Missing motor IDs`에 모든 모터가 나오고 `Full found motor list`가 `{}`이면, 해당 리더·팔로워의 전원 표시등과 기존 정격 전원 어댑터·스위치·콘센트·DC 잭·USB 및 모터 배선을 확인합니다. USB 포트 인식과 모터 전원 공급을 각각 확인합니다. [공식 SO-101 연결 안내](https://huggingface.co/docs/lerobot/so101).
+
+최초 연결 실패 뒤 종료 처리의 `Torque_Enable` 타임아웃이 이어질 수 있으므로, 첨부 로그에서 처음 발생한 오류부터 확인합니다. 실패 세션의 저장 개수·데이터·영상을 점검하고, 에피소드와 프레임이 모두 0개인 경우 기존 폴더를 보존한 채 새 세션으로 시작합니다. 저장된 시연이 있으면 [이어쓰기 절차](operations.md#resume)를 따릅니다.
+
 ## 밝은 조명에서 영상 포화
 
 조명·반사·노출 조건을 비교하고 파지 대상과 도구의 경계가 유지되는지 확인합니다.

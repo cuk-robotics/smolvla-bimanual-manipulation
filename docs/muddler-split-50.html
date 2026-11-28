@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="SO-101 머들러 삽입 전용 50개와 회수·반납 전용 50개 마스크 탑뷰 데이터셋 다운로드 안내">
+  <title>머들러 삽입·회수 데이터셋</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f4f7f5; color: #17322b; font: 1rem/1.65 Inter, "Malgun Gothic", system-ui, sans-serif; word-break: keep-all; }
+    main { width: min(64rem, calc(100% - 2rem)); margin: clamp(1.25rem, 6vw, 4.5rem) auto; }
+    header { padding: clamp(1.5rem, 5vw, 2.75rem); border-radius: 1rem; background: #19473a; color: #fff; }
+    header p { margin: .6rem 0 0; color: #d7efe5; }
+    h1, h2 { line-height: 1.25; margin: 0; }
+    h1 { font-size: clamp(1.8rem, 5vw, 2.8rem); letter-spacing: -.04em; }
+    h2 { font-size: 1.45rem; }
+    .datasets { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-block: 1.25rem; }
+    article { min-width: 0; padding: clamp(1rem, 3vw, 1.5rem); border: 1px solid #d3dfd9; border-radius: .8rem; background: #fff; }
+    .counts { margin: .5rem 0 .75rem; color: #33564a; font-weight: 700; }
+    .task { margin: .5rem 0 1.1rem; color: #425952; font-size: .92rem; overflow-wrap: anywhere; word-break: normal; }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem; margin-top: 1rem; }
+    .actions a { padding: .55rem .85rem; color: #165540; text-underline-offset: .22em; }
+    .actions .primary { background: #195a46; color: #fff; text-decoration: none; font-weight: 700; border-radius: .45rem; }
+    .actions .primary:hover { background: #103e30; }
+    a:focus-visible, summary:focus-visible { outline: 3px solid #b16a05; outline-offset: 3px; }
+    aside { padding: .9rem 1.15rem; background: #e6efe9; border-left: 3px solid #2a725c; border-radius: .3rem; }
+    aside p { margin: .3rem 0; }
+    details { margin: 1.25rem 0 0; }
+    summary { cursor: pointer; font-weight: 700; }
+    pre { padding: .75rem; border-radius: .4rem; background: #fff; border: 1px solid #d3dfd9; overflow: auto; }
+    @media (max-width: 740px) { .datasets { grid-template-columns: minmax(0, 1fr); } }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>머들러 삽입·회수 데이터셋</h1>
+      <p>커피 30회와 말차 20회의 시연을 컵 안 정지 지점에서 나눈 마스크 탑뷰 데이터셋입니다.</p>
+    </header>
+
+    <section class="datasets" aria-label="작업별 Hugging Face 데이터셋">
+      <article aria-labelledby="insert">
+        <h2 id="insert">삽입 전용</h2>
+        <p class="counts">50개 에피소드 · 44,226프레임</p>
+        <p>거치대에서 머들러를 집어 컵에 넣는 구간입니다.</p>
+        <p class="task"><code>Pick up the muddler and lower it into the cup.</code></p>
+        <div class="actions">
+          <a class="primary" href="https://huggingface.co/datasets/lmsforAI/so101_muddler_insert_p1_coffee30_matcha20_20261124_masked/tree/72742e8ea5a059daf49e541c08b5004bc7d8fa4d" aria-label="삽입 전용 Hugging Face 데이터셋 열기">Hugging Face에서 열기</a>
+          <a href="https://huggingface.co/datasets/lmsforAI/so101_muddler_insert_p1_coffee30_matcha20_20261124_masked/resolve/72742e8ea5a059daf49e541c08b5004bc7d8fa4d/meta/episode_mapping.csv" aria-label="삽입 전용 회차표">회차표</a>
+        </div>
+        <details>
+          <summary>CLI 다운로드 명령</summary>
+          <pre><code>hf download lmsforAI/so101_muddler_insert_p1_coffee30_matcha20_20261124_masked --repo-type dataset --revision 72742e8ea5a059daf49e541c08b5004bc7d8fa4d --local-dir muddler_insert_masked</code></pre>
+        </details>
+      </article>
+
+      <article aria-labelledby="retrieve">
+        <h2 id="retrieve">회수·반납 전용</h2>
+        <p class="counts">50개 에피소드 · 27,350프레임</p>
+        <p>컵 안의 머들러를 꺼내 거치대에 반납하는 구간입니다.</p>
+        <p class="task"><code>Lift the muddler out of the cup and return it to its holder.</code></p>
+        <div class="actions">
+          <a class="primary" href="https://huggingface.co/datasets/lmsforAI/so101_muddler_retrieve_p1_coffee30_matcha20_20261124_masked/tree/b1687b4943d6fe7c4c8b02a689f67e53ef8c4e85" aria-label="회수·반납 전용 Hugging Face 데이터셋 열기">Hugging Face에서 열기</a>
+          <a href="https://huggingface.co/datasets/lmsforAI/so101_muddler_retrieve_p1_coffee30_matcha20_20261124_masked/resolve/b1687b4943d6fe7c4c8b02a689f67e53ef8c4e85/meta/episode_mapping.csv" aria-label="회수·반납 전용 회차표">회차표</a>
+        </div>
+        <details>
+          <summary>CLI 다운로드 명령</summary>
+          <pre><code>hf download lmsforAI/so101_muddler_retrieve_p1_coffee30_matcha20_20261124_masked --repo-type dataset --revision b1687b4943d6fe7c4c8b02a689f67e53ef8c4e85 --local-dir muddler_retrieve_masked</code></pre>
+        </details>
+      </article>
+    </section>
+
+    <aside aria-label="데이터 구성">
+      <p>각 구간에서 에피소드 0–29는 커피, 30–49는 말차입니다. 회차표에서 원본 시연과 프레임 범위를 확인할 수 있습니다.</p>
+      <p>두 데이터셋 모두 탑뷰의 바닥과 외곽에 v4 마스크를 적용했습니다.</p>
+      <p>LeRobot v3.0 · 30 FPS · 640×480 탑뷰와 양손목 영상</p>
+    </aside>
+
+  </main>
+</body>
+</html>
