@@ -39,7 +39,7 @@ class ArtifactTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
-        self.root = Path(self.temp.name)
+        self.root = Path(self.temp.name).resolve()
         self.assets = artifacts.PolicyArtifacts(self.root)
         self.assets.offline = False
         self.upstream = checkpoint(self.root / "upstream")
