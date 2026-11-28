@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="SO-101 머들러 삽입과 인출·반납 학습용 LeRobot 데이터셋의 Hugging Face 링크입니다.">
+  <title>P1 머들러 삽입·반납 학습 데이터셋</title>
+  <style>
+    :root { color-scheme: light; --ink: #182f29; --muted: #475e56; --accent: #0f5a46; --line: #d5e1da; --paper: #f2f5f1; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.6 system-ui, "Malgun Gothic", sans-serif; word-break: keep-all; }
+    main { width: min(65rem, calc(100% - 2rem)); margin-inline: auto; padding-block: clamp(1rem, 5vw, 3.5rem); }
+    h1, h2, h3, p { margin: 0; }
+    header { padding: clamp(1.25rem, 4vw, 2.5rem); border-radius: 1rem; background: #163e34; color: #fff; }
+    .eyebrow { margin-bottom: .45rem; color: #c5e6d7; font-size: .8rem; font-weight: 700; letter-spacing: .08em; }
+    h1 { font-size: clamp(1.8rem, 5vw, 3.1rem); line-height: 1.2; letter-spacing: -.04em; }
+    .lead { margin-top: .7rem; color: #e2f0e9; }
+    section { margin-top: 2rem; }
+    h2 { font-size: clamp(1.25rem, 3vw, 1.55rem); letter-spacing: -.03em; }
+    .section-note, footer { color: var(--muted); }
+    .section-note { margin-top: .15rem; }
+    .variants { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; margin-top: .75rem; }
+    article { min-width: 0; display: grid; align-content: start; gap: .5rem; padding: 1.15rem; border: 1px solid var(--line); border-radius: .8rem; background: #fff; }
+    h3 { font-size: 1.1rem; }
+    h3 span { margin-left: .35rem; color: var(--accent); font: 700 .75rem/1.4 system-ui, sans-serif; letter-spacing: .03em; }
+    article p { font-size: .9rem; color: var(--muted); }
+    code { display: block; color: var(--ink); font: .82rem/1.5 ui-monospace, Consolas, monospace; word-break: normal; overflow-wrap: anywhere; }
+    .link { justify-self: start; margin-top: .2rem; padding: .55rem .85rem; border-radius: .4rem; background: var(--accent); color: #fff; font-size: .87rem; font-weight: 700; text-decoration: none; }
+    .link:hover { background: #0a4737; text-decoration: underline; }
+    .link:focus-visible { outline: 3px solid #2267ad; outline-offset: 3px; }
+    footer { margin-top: 1.35rem; padding-top: .8rem; border-top: 1px solid var(--line); font-size: .85rem; }
+    @media (max-width: 40rem) { .variants { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">SO-101 · LeRobot v3.0</p>
+      <h1>P1 머들러 삽입·반납 학습 데이터셋</h1>
+      <p class="lead">작업별 50회 · 커피 25회와 말차라떼 25회 · 30 FPS · 왼손목, 오른손목, 탑뷰</p>
+    </header>
+
+    <section aria-labelledby="insert">
+      <h2 id="insert">컵에 넣기</h2>
+      <p class="section-note">머들러를 거치대에서 잡아 컵에 넣는 동작 · 50회 · 33,869프레임</p>
+      <div class="variants">
+        <article aria-labelledby="insert-raw">
+          <h3 id="insert-raw">원본 탑뷰 <span>RAW</span></h3>
+          <p>수집한 원본 탑뷰를 사용합니다.</p>
+          <code>lmsforAI/so101_muddler_insert_p1_merged50_20261109_raw</code>
+          <a class="link" href="https://huggingface.co/datasets/lmsforAI/so101_muddler_insert_p1_merged50_20261109_raw" aria-label="컵에 넣기 원본 탑뷰 데이터셋을 Hugging Face에서 열기">Hugging Face에서 열기 ↗</a>
+        </article>
+        <article aria-labelledby="insert-masked">
+          <h3 id="insert-masked">마스크 탑뷰 <span>MASKED</span></h3>
+          <p>탑뷰의 작업대 밖 영역에 마스크를 적용했습니다.</p>
+          <code>lmsforAI/so101_muddler_insert_p1_merged50_20261109_masked</code>
+          <a class="link" href="https://huggingface.co/datasets/lmsforAI/so101_muddler_insert_p1_merged50_20261109_masked" aria-label="컵에 넣기 마스크 탑뷰 데이터셋을 Hugging Face에서 열기">Hugging Face에서 열기 ↗</a>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="retrieve">
+      <h2 id="retrieve">컵에서 빼서 반납하기</h2>
+      <p class="section-note">머들러를 컵에서 들어 올려 거치대에 반납하는 동작 · 50회 · 19,293프레임</p>
+      <div class="variants">
+        <article aria-labelledby="retrieve-raw">
+          <h3 id="retrieve-raw">원본 탑뷰 <span>RAW</span></h3>
+          <p>수집한 원본 탑뷰를 사용합니다.</p>
+          <code>lmsforAI/so101_muddler_retrieve_p1_merged50_20261109_raw</code>
+          <a class="link" href="https://huggingface.co/datasets/lmsforAI/so101_muddler_retrieve_p1_merged50_20261109_raw" aria-label="컵에서 빼서 반납하기 원본 탑뷰 데이터셋을 Hugging Face에서 열기">Hugging Face에서 열기 ↗</a>
+        </article>
+        <article aria-labelledby="retrieve-masked">
+          <h3 id="retrieve-masked">마스크 탑뷰 <span>MASKED</span></h3>
+          <p>탑뷰의 작업대 밖 영역에 마스크를 적용했습니다.</p>
+          <code>lmsforAI/so101_muddler_retrieve_p1_merged50_20261109_masked</code>
+          <a class="link" href="https://huggingface.co/datasets/lmsforAI/so101_muddler_retrieve_p1_merged50_20261109_masked" aria-label="컵에서 빼서 반납하기 마스크 탑뷰 데이터셋을 Hugging Face에서 열기">Hugging Face에서 열기 ↗</a>
+        </article>
+      </div>
+    </section>
+
+    <footer>학습에는 위 데이터셋 ID를 사용합니다. 같은 작업의 두 버전은 손목 영상과 관절 데이터가 같으며 탑뷰만 다릅니다.</footer>
+  </main>
+</body>
+</html>

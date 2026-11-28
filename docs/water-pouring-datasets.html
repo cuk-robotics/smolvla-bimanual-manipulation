@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="커피·말차 물붓기 100개 시연의 마스크·언마스크 데이터셋 링크와 간단한 설명입니다.">
+  <title>물붓기 데이터셋 안내 · 마스크 / 언마스크</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f5f7fa; color: #203246; font-family: "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif; line-height: 1.7; }
+    main { width: min(860px, calc(100% - 40px)); margin: 48px auto; }
+    .eyebrow { margin: 0 0 8px; color: #526b88; font-size: 12px; font-weight: 700; letter-spacing: .06em; }
+    h1 { margin: 0 0 12px; font-size: 30px; line-height: 1.35; letter-spacing: -.04em; }
+    .intro { margin: 0; color: #526174; font-size: 15px; }
+    .facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0; }
+    .facts span { padding: 5px 12px; border: 1px solid #dce3ec; border-radius: 6px; background: #fff; font-size: 13px; }
+    .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .card { display: flex; flex-direction: column; padding: 26px; border: 1px solid #dce3ec; border-radius: 12px; background: #fff; }
+    .badge { color: #315c99; font-size: 11px; font-weight: 700; letter-spacing: .08em; }
+    h2 { margin: 7px 0 12px; font-size: 23px; letter-spacing: -.03em; }
+    .card p { margin: 0 0 20px; color: #526174; font-size: 14px; }
+    .repo { display: block; margin: auto 0 18px; color: #5d6d80; font-size: 12px; overflow-wrap: anywhere; }
+    .button { display: block; min-height: 46px; padding: 11px 16px; border-radius: 7px; background: #245694; color: #fff; text-align: center; text-decoration: none; font-size: 14px; font-weight: 700; }
+    .button:hover { background: #19447a; }
+    .button:focus-visible { outline: 3px solid #d48c00; outline-offset: 4px; }
+    .note { margin: 20px 0 0; padding: 17px 20px; border-left: 3px solid #597fae; border-radius: 4px; background: #eaf0f7; font-size: 14px; }
+    .detail { margin: 16px 0 0; color: #526174; font-size: 13px; }
+    footer { margin-top: 26px; padding-top: 17px; border-top: 1px solid #dce3ec; color: #647286; font-size: 12px; }
+    footer p { margin: 3px 0; }
+    @media (max-width: 620px) {
+      main { margin: 28px auto; }
+      h1 { font-size: 26px; }
+      .cards { grid-template-columns: 1fr; }
+      .card { padding: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">SO-101 · WATER POURING</p>
+      <h1>물붓기 데이터셋 안내</h1>
+      <p class="intro">커피 또는 말차 가루가 담긴 컵에 물을 붓는 로봇 시연 데이터입니다.<br>탑뷰 마스크 적용 여부에 따라 두 버전으로 제공합니다.</p>
+      <div class="facts" aria-label="두 버전의 공통 구성">
+        <span>각 버전 100개 에피소드</span>
+        <span>116,902프레임</span>
+        <span>커피 50개 · 말차 50개</span>
+      </div>
+    </header>
+
+    <div class="cards">
+      <section class="card" aria-labelledby="masked-title">
+        <span class="badge">MASKED</span>
+        <h2 id="masked-title">마스크 버전</h2>
+        <p>위에서 본 영상(탑뷰)의 바닥·외곽 영역에 마스크를 적용한 버전입니다. 왼쪽·오른쪽 손목 영상은 그대로 유지합니다.</p>
+        <code class="repo">lmsforAI/so101_water_masked_100</code>
+        <a class="button" href="https://huggingface.co/datasets/lmsforAI/so101_water_masked_100" target="_blank" rel="noopener noreferrer" aria-label="마스크 버전 Hugging Face 데이터셋 열기">Hugging Face에서 열기 ↗</a>
+      </section>
+
+      <section class="card" aria-labelledby="unmasked-title">
+        <span class="badge">UNMASKED</span>
+        <h2 id="unmasked-title">언마스크 버전</h2>
+        <p>탑뷰에 별도 마스크를 적용하지 않은 버전입니다. 촬영된 방·바닥 배경이 포함된 원본 탑뷰를 사용합니다.</p>
+        <code class="repo">lmsforAI/so101_water_unmasked_100</code>
+        <a class="button" href="https://huggingface.co/datasets/lmsforAI/so101_water_unmasked_100" target="_blank" rel="noopener noreferrer" aria-label="언마스크 버전 Hugging Face 데이터셋 열기">Hugging Face에서 열기 ↗</a>
+      </section>
+    </div>
+
+    <p class="note"><strong>두 버전은 같은 100개 시연입니다.</strong><br>탑뷰 마스크 적용 여부만 다르며, 관절 데이터·손목 영상·회차 대응은 같습니다. 합계 200개로 중복 집계하지 않습니다.</p>
+    <p class="detail">음료별 정상 45개·복구 5개 · LeRobot v3.0 · 영상 3개 · 640×480 · 30 FPS</p>
+
+    <footer>
+      <p>공개일: 2026-11-21 · 공개 데이터셋 · 버전 태그: v3.0</p>
+      <p>버튼은 새 탭에서 열립니다. 데이터 확인·다운로드에는 인터넷 연결이 필요합니다.</p>
+    </footer>
+  </main>
+</body>
+</html>

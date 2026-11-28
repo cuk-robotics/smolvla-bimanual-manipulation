@@ -9,6 +9,7 @@
 | check_config.py | 실제 공개 장치 예시·기록 설정의 장치 연결 없는 검사 |
 | check_git_hygiene.py | Git 제외 규칙·추적 상태·공개 파일의 인증정보 패턴·문서 링크 검사 |
 | export_top_variant.py | 종료된 4영상 수집본에서 raw 또는 masked 3영상 사본 생성·검사 |
+| split_muddler_episodes.py | [회차별 CSV 시각](../docs/recording.md#muddler-split)으로 삽입·인출 데이터셋 분리 |
 | publish_top_variants.py | 두 3영상 사본 검사·준비 또는 명시적으로 요청한 Hub 업로드 |
 | windows/practice.bat | 현재 Windows 환경의 연습 실행 |
 | windows/operation.bat | 카메라·Rerun 없이 리더 2대·팔로워 2대 조작 |

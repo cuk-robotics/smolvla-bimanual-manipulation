@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="SO-101 P1 머들러의 정상 삽입, 반납, 복구 시연을 다운로드합니다.">
+  <title>P1 머들러 추가 시연 다운로드</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #142e2a;
+      --muted: #48615b;
+      --green: #0d604f;
+      --deep: #123d35;
+      --line: #d4e2dc;
+      --paper: #f2f7f4;
+      --soft: #e8f1ec;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.6 Inter, "Malgun Gothic", system-ui, sans-serif; word-break: keep-all; }
+    main { width: min(70rem, calc(100% - 2rem)); margin-inline: auto; padding-block: clamp(1rem, 4vw, 3rem); }
+    h1, h2, h3, p { margin: 0; }
+    a, button, summary { -webkit-tap-highlight-color: transparent; }
+    a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid #185cb2; outline-offset: 3px; }
+    .hero { padding: clamp(1.35rem, 5vw, 3rem); background: var(--deep); color: white; border-radius: 1rem; }
+    .spec { color: #c4e7db; font-size: .87rem; font-weight: 700; }
+    h1 { margin-block: .45rem .6rem; font-size: clamp(1.95rem, 6vw, 3.4rem); line-height: 1.19; letter-spacing: -.045em; }
+    .hero > p:last-child { color: #e2f0eb; }
+    nav { display: flex; flex-wrap: wrap; gap: .6rem; margin-block: 1rem 1.3rem; }
+    nav a { padding: .47rem .77rem; border: 1px solid var(--line); border-radius: .5rem; color: var(--deep); background: white; font-weight: 700; text-decoration: none; }
+    nav a:hover { background: var(--soft); text-decoration: underline; }
+    .note { color: var(--muted); padding-block: 0 .7rem; }
+    .group { padding-block: 1.3rem 1.6rem; border-top: 1px solid var(--line); scroll-margin-top: 1rem; }
+    .group-head { display: flex; justify-content: space-between; align-items: start; gap: .65rem 1.2rem; flex-wrap: wrap; margin-bottom: .8rem; }
+    h2 { font-size: clamp(1.35rem, 4vw, 1.8rem); line-height: 1.3; letter-spacing: -.03em; }
+    .group-head p { color: var(--muted); margin-top: .15rem; font-size: .95rem; }
+    .count { display: flex; align-items: baseline; gap: .45rem; font-variant-numeric: tabular-nums; }
+    .count strong { font-size: 1.1rem; color: var(--ink); white-space: nowrap; }
+    .variants { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
+    .dataset { min-width: 0; background: white; border: 1px solid var(--line); border-radius: .8rem; padding: 1.1rem; }
+    .dataset-head { display: flex; gap: .5rem; justify-content: space-between; align-items: baseline; }
+    .dataset-head span { color: var(--muted); font-size: .82rem; white-space: nowrap; }
+    h3 { font-size: 1.06rem; }
+    code { font: .83rem/1.55 "IBM Plex Mono", Consolas, ui-monospace, monospace; word-break: normal; overflow-wrap: anywhere; }
+    .repo { display: block; margin-block: .65rem .85rem; color: var(--muted); }
+    .actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .actions a, button { display: inline-block; padding: .48rem .7rem; border-radius: .4rem; border: 1px solid var(--green); line-height: 1.45; text-decoration: none; font-size: .88rem; font-weight: 700; }
+    .primary { background: var(--green); color: white; }
+    .primary:hover { background: var(--deep); }
+    button { cursor: pointer; font-family: inherit; background: white; color: var(--green); }
+    button[hidden] { display: none; }
+    button:hover { background: var(--soft); }
+    details { margin-top: .8rem; color: var(--muted); font-size: .88rem; }
+    summary { cursor: pointer; color: var(--green); font-weight: 700; }
+    pre { margin: .6rem 0; padding: .65rem; border-radius: .4rem; background: var(--soft); color: var(--ink); white-space: pre-wrap; overflow-wrap: anywhere; }
+    .details-links { display: flex; gap: .8rem; flex-wrap: wrap; }
+    .details-links a { color: var(--green); }
+    .status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    @media(max-width: 46rem) {
+      .variants { grid-template-columns: 1fr; }
+      .hero > p:last-child { font-size: .91rem; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="hero">
+      <p class="spec">SO-101 · LeRobot v3.0 · 2026.11.15</p>
+      <h1>P1 머들러 추가 시연</h1>
+      <p>커피와 말차라떼 · 30 FPS · 손목 2개와 탑뷰 · 관절 관측·행동 각 12차원</p>
+    </header>
+    <nav aria-label="작업별 데이터셋">
+      <a href="#insert">접근·삽입 10회</a>
+      <a href="#retrieve">인출·반납 10회</a>
+      <a href="#recovery">복구 3회</a>
+    </nav>
+    <p class="note">원본과 마스크는 탑뷰 표시 방식이 다른 동일 시연입니다. 학습에 사용할 탑뷰에 맞춰 한 가지 버전을 받으세요.</p>
+
+    <section class="group" id="insert" aria-labelledby="insert-title">
+      <div class="group-head">
+        <div>
+          <h2 id="insert-title">정상 접근·삽입</h2>
+          <p>커피 5회 · 말차라떼 5회</p>
+        </div>
+        <p class="count"><strong>10회</strong><span>7,448프레임</span></p>
+      </div>
+      <div class="variants">
+        <article class="dataset" aria-labelledby="insert-raw-title">
+          <div class="dataset-head">
+            <h3 id="insert-raw-title">원본 탑뷰</h3>
+            <span>178 MiB</span>
+          </div>
+          <code class="repo">lmsforAI/so101_muddler_p1_supplement_insert_20261115_raw</code>
+          <div class="actions">
+            <a class="primary" href="https://huggingface.co/datasets/lmsforAI/so101_muddler_p1_supplement_insert_20261115_raw" aria-label="정상 접근·삽입 원본 탑뷰 Hugging Face에서 열기">Hugging Face ↗</a>
+            <button type="button" data-copy="insert-raw-command" aria-label="정상 접근·삽입 원본 탑뷰 다운로드 명령 복사" hidden>명령 복사</button>
+          </div>
+          <details>
+            <summary>파일과 다운로드 명령</summary>
+            <pre><code id="insert-raw-command">hf download lmsforAI/so101_muddler_p1_supplement_insert_20261115_raw --repo-type dataset --revision 9d640d43de7bf3f55334b57b5a2faa7d3d16ed67 --local-dir ./so101_muddler_p1_supplement_insert_20261115_raw</code></pre>
+            <div class="details-links">
+              <a href="https://huggingface.co/datasets/lmsforAI/so101_muddler_p1_supplement_insert_20261115_raw/tree/9d640d43de7bf3f55334b57b5a2faa7d3d16ed67">고정 버전 파일</a>
+              <a href="https://huggingface.co/datasets/lmsforAI/so101_muddler_p1_supplement_insert_20261115_raw/blob/9d640d43de7bf3f55334b57b5a2faa7d3d16ed67/meta/episode_mapping.csv">회차 대응표</a>
+            </div>
+          </details>
+        </article>
+        <article class="dataset" aria-labelledby="insert-masked-title">
+          <div class="dataset-head">
+            <h3 id="insert-masked-title">마스크 탑뷰</h3>
+            <span>168 MiB</span>
+          </div>
+          <code class="repo">lmsforAI/so101_muddler_p1_supplement_insert_20261115_masked</code>
+          <div class="actions">
+            <a class="primary" href="https://huggingface.co/datasets/lmsforAI/so101_muddler_p1_supplement_insert_20261115_masked" aria-label="정상 접근·삽입 마스크 탑뷰 Hugging Face에서 열기">Hugging Face ↗</a>
+            <button type="button" data-copy="insert-masked-command" aria-label="정상 접근·삽입 마스크 탑뷰 다운로드 명령 복사" hidden>명령 복사</button>
+          </div>
+          <details>
+            <summary>파일과 다운로드 명령</summary>
+            <pre><code id="insert-masked-command">hf download lmsforAI/so101_muddler_p1_supplement_insert_20261115_masked --repo-type dataset --revision 1685ece7aafca39e4fee935cd4fd02f7d441e161 --local-dir ./so101_muddler_p1_supplement_insert_20261115_masked</code></pre>
+            <div class="details-links">
+              <a href="https://huggingface.co/datasets/lmsforAI/so101_muddler_p1_supplement_insert_20261115_masked/tree/1685ece7aafca39e4fee935cd4fd02f7d441e161">고정 버전 파일</a>
+              <a href="https://huggingface.co/datasets/lmsforAI/so101_muddler_p1_supplement_insert_20261115_masked/blob/1685ece7aafca39e4fee935cd4fd02f7d441e161/meta/episode_mapping.csv">회차 대응표</a>
+            </div>
+          </details>
+        </article>
+      </div>
+    </section>
+
+    <section class="group" id="retrieve" aria-labelledby="retrieve-title">
+      <div class="group-head">
+        <div>
+          <h2 id="retrieve-title">정상 인출·반납</h2>
+          <p>커피 5회 · 말차라떼 5회</p>
+        </div>
+        <p class="count"><strong>10회</strong><span>4,685프레임</span></p>
+      </div>
+      <div class="variants">
+        <article class="dataset" aria-labelledby="retrieve-raw-title">
+          <div class="dataset-head">
+            <h3 id="retrieve-raw-title">원본 탑뷰</h3>
+            <span>111 MiB</span>
+          </div>
+          <code class="repo">lmsforAI/so101_muddler_p1_supplement_retrieve_20261115_raw</code>
+          <div class="actions">
+            <a class="primary" href="https://huggingface.co/datasets/lmsforAI/so101_muddler_p1_supplement_retrieve_20261115_raw" aria-label="정상 인출·반납 원본 탑뷰 Hugging Face에서 열기">Hugging Face ↗</a>
+            <button type="button" data-copy="retrieve-raw-command" aria-label="정상 인출·반납 원본 탑뷰 다운로드 명령 복사" hidden>명령 복사</button>
+          </div>
+          <details>
+            <summary>파일과 다운로드 명령</summary>
+            <pre><code id="retrieve-raw-command">hf download lmsforAI/so101_muddler_p1_supplement_retrieve_20261115_raw --repo-type dataset --revision 6dc380acd743f72c7c47e4bf5487cbe1e4f42b2b --local-dir ./so101_muddler_p1_supplement_retrieve_20261115_raw</code></pre>
+            <div class="details-links">
+              <a href="https://huggingface.co/datasets/lmsforAI/so101_muddler_p1_supplement_retrieve_20261115_raw/tree/6dc380acd743f72c7c47e4bf5487cbe1e4f42b2b">고정 버전 파일</a>
+              <a href="https://huggingface.co/datasets/lmsforAI/so101_muddler_p1_supplement_retrieve_20261115_raw/blob/6dc380acd743f72c7c47e4bf5487cbe1e4f42b2b/meta/episode_mapping.csv">회차 대응표</a>
+            </div>
+          </details>
+        </article>
+        <article class="dataset" aria-labelledby="retrieve-masked-title">
+          <div class="dataset-head">
+            <h3 id="retrieve-masked-title">마스크 탑뷰</h3>
+            <span>104 MiB</span>
+          </div>
+          <code class="repo">lmsforAI/so101_muddler_p1_supplement_retrieve_20261115_masked</code>
+          <div class="actions">
+            <a class="primary" href="https://huggingface.co/datasets/lmsforAI/so101_muddler_p1_supplement_retrieve_20261115_masked" aria-label="정상 인출·반납 마스크 탑뷰 Hugging Face에서 열기">Hugging Face ↗</a>
+            <button type="button" data-copy="retrieve-masked-command" aria-label="정상 인출·반납 마스크 탑뷰 다운로드 명령 복사" hidden>명령 복사</button>
+          </div>
+          <details>
+            <summary>파일과 다운로드 명령</summary>
+            <pre><code id="retrieve-masked-command">hf download lmsforAI/so101_muddler_p1_supplement_retrieve_20261115_masked --repo-type dataset --revision 71506b59d9ecc0de38aebb36bacf0b8171c47602 --local-dir ./so101_muddler_p1_supplement_retrieve_20261115_masked</code></pre>
+            <div class="details-links">
+              <a href="https://huggingface.co/datasets/lmsforAI/so101_muddler_p1_supplement_retrieve_20261115_masked/tree/71506b59d9ecc0de38aebb36bacf0b8171c47602">고정 버전 파일</a>
+              <a href="https://huggingface.co/datasets/lmsforAI/so101_muddler_p1_supplement_retrieve_20261115_masked/blob/71506b59d9ecc0de38aebb36bacf0b8171c47602/meta/episode_mapping.csv">회차 대응표</a>
+            </div>
+          </details>
+        </article>
+      </div>
+    </section>
+
+    <section class="group" id="recovery" aria-labelledby="recovery-title">
+      <div class="group-head">
+        <div>
+          <h2 id="recovery-title">복구</h2>
+          <p>커피 재파지·삽입 2회 · 말차라떼 위치 보정·인출·반납 1회</p>
+        </div>
+        <p class="count"><strong>3회</strong><span>3,587프레임</span></p>
+      </div>
+      <div class="variants">
+        <article class="dataset" aria-labelledby="recovery-raw-title">
+          <div class="dataset-head">
+            <h3 id="recovery-raw-title">원본 탑뷰</h3>
+            <span>87 MiB</span>
+          </div>
+          <code class="repo">lmsforAI/so101_muddler_p1_supplement_recovery_20261115_raw</code>
+          <div class="actions">
+            <a class="primary" href="https://huggingface.co/datasets/lmsforAI/so101_muddler_p1_supplement_recovery_20261115_raw" aria-label="복구 원본 탑뷰 Hugging Face에서 열기">Hugging Face ↗</a>
+            <button type="button" data-copy="recovery-raw-command" aria-label="복구 원본 탑뷰 다운로드 명령 복사" hidden>명령 복사</button>
+          </div>
+          <details>
+            <summary>파일과 다운로드 명령</summary>
+            <pre><code id="recovery-raw-command">hf download lmsforAI/so101_muddler_p1_supplement_recovery_20261115_raw --repo-type dataset --revision 4d426f89c6f081cdee91526c4d8687ca3fe9d923 --local-dir ./so101_muddler_p1_supplement_recovery_20261115_raw</code></pre>
+            <div class="details-links">
+              <a href="https://huggingface.co/datasets/lmsforAI/so101_muddler_p1_supplement_recovery_20261115_raw/tree/4d426f89c6f081cdee91526c4d8687ca3fe9d923">고정 버전 파일</a>
+              <a href="https://huggingface.co/datasets/lmsforAI/so101_muddler_p1_supplement_recovery_20261115_raw/blob/4d426f89c6f081cdee91526c4d8687ca3fe9d923/meta/episode_mapping.csv">회차 대응표</a>
+            </div>
+          </details>
+        </article>
+        <article class="dataset" aria-labelledby="recovery-masked-title">
+          <div class="dataset-head">
+            <h3 id="recovery-masked-title">마스크 탑뷰</h3>
+            <span>82 MiB</span>
+          </div>
+          <code class="repo">lmsforAI/so101_muddler_p1_supplement_recovery_20261115_masked</code>
+          <div class="actions">
+            <a class="primary" href="https://huggingface.co/datasets/lmsforAI/so101_muddler_p1_supplement_recovery_20261115_masked" aria-label="복구 마스크 탑뷰 Hugging Face에서 열기">Hugging Face ↗</a>
+            <button type="button" data-copy="recovery-masked-command" aria-label="복구 마스크 탑뷰 다운로드 명령 복사" hidden>명령 복사</button>
+          </div>
+          <details>
+            <summary>파일과 다운로드 명령</summary>
+            <pre><code id="recovery-masked-command">hf download lmsforAI/so101_muddler_p1_supplement_recovery_20261115_masked --repo-type dataset --revision e775c55b8470b32e8f8484e98a771a2f0b8a93d3 --local-dir ./so101_muddler_p1_supplement_recovery_20261115_masked</code></pre>
+            <div class="details-links">
+              <a href="https://huggingface.co/datasets/lmsforAI/so101_muddler_p1_supplement_recovery_20261115_masked/tree/e775c55b8470b32e8f8484e98a771a2f0b8a93d3">고정 버전 파일</a>
+              <a href="https://huggingface.co/datasets/lmsforAI/so101_muddler_p1_supplement_recovery_20261115_masked/blob/e775c55b8470b32e8f8484e98a771a2f0b8a93d3/meta/episode_mapping.csv">회차 대응표</a>
+            </div>
+          </details>
+        </article>
+      </div>
+    </section>
+    <p class="status" id="copy-status" role="status"></p>
+  </main>
+  <script>
+    const copyStatus = document.getElementById('copy-status');
+    for (const button of document.querySelectorAll('[data-copy]')) {
+      button.hidden = false;
+      button.addEventListener('click', async () => {
+        const code = document.getElementById(button.dataset.copy);
+        try {
+          await navigator.clipboard.writeText(code.textContent);
+          button.textContent = '복사 완료';
+          copyStatus.textContent = '다운로드 명령을 복사했습니다.';
+          window.setTimeout(() => { button.textContent = '명령 복사'; }, 1700);
+        } catch {
+          code.closest('details').open = true;
+          const range = document.createRange();
+          range.selectNodeContents(code);
+          const selection = window.getSelection();
+          selection.removeAllRanges();
+          selection.addRange(range);
+          button.textContent = 'Ctrl+C로 복사';
+          copyStatus.textContent = '명령이 선택됐습니다. Ctrl+C로 복사하세요.';
+        }
+      });
+    }
+  </script>
+</body>
+</html>
