@@ -1,4 +1,5 @@
 """Exercise local-first preparation, retries, and safe rollout delegation."""
+from io import StringIO
 import json
 from pathlib import Path
 import subprocess
@@ -148,7 +149,8 @@ class ArtifactTests(unittest.TestCase):
 class LauncherTests(unittest.TestCase):
     def test_default_and_w14_water_select_distinct_camera_conditions(self):
         cases = [([], "beverage-best-20261128", "gray-floor-masked"),
-                 (["--model", "w14-01"], "w14-01", "raw")]
+                 (["--model", "w14-02"], "w14-02", "raw"),
+                 (["--model", "w14-03"], "w14-03", "masked")]
         for flags, model, top in cases:
             with self.subTest(model=model), patch.object(infer_policy, "PolicyArtifacts") as factory, \
                  patch.object(infer_policy, "rollout", return_value=0) as rollout, patch("builtins.print") as output:
@@ -159,6 +161,24 @@ class LauncherTests(unittest.TestCase):
                 self.assertEqual(rollout.call_args.args[5], 100)
                 self.assertTrue(rollout.call_args.kwargs["validate_only"])
                 self.assertIn(f"OBS top: {top}", output.call_args_list[0].args[0])
+
+    def test_retired_w14_model_is_rejected_before_preparing_policy(self):
+        with patch("sys.stderr", new_callable=StringIO) as errors, \
+                patch.object(infer_policy, "PolicyArtifacts") as artifacts_factory:
+            with self.assertRaises(SystemExit) as rejected:
+                infer_policy.main(["run", "water", "--model", "w14-01"])
+        self.assertEqual(rejected.exception.code, 2)
+        self.assertIn("Unknown model 'w14-01'", errors.getvalue())
+        artifacts_factory.assert_not_called()
+
+    def test_legacy_launcher_rejects_retired_model_before_delegating(self):
+        with patch("sys.stderr", new_callable=StringIO) as errors, \
+                patch.object(infer_w14, "infer_policy_main") as launcher:
+            with self.assertRaises(SystemExit) as rejected:
+                infer_w14.main(["run", "01", "water"])
+        self.assertEqual(rejected.exception.code, 2)
+        self.assertIn("invalid choice: '01'", errors.getvalue())
+        launcher.assert_not_called()
 
     def test_compatibility_launcher_forwards_original_positionals(self):
         with patch.object(infer_w14, "infer_policy_main", return_value=0) as main:
