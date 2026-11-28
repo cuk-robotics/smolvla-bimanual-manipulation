@@ -19,6 +19,8 @@ python scripts/run_robot.py record --validate-only
 
 실제 실행은 [운영 안내](docs/operations.md)와 [시작 자세·종료 절차](docs/safety.md)를 따릅니다.
 
+정책 모델과 작업은 `python scripts/infer_policy.py list`로 확인합니다. 기본 모델은 2chan 11월 28일 best이며, 장치 없는 점검은 `python scripts/infer_policy.py check water`로 실행합니다. [모델 준비와 추론](docs/inference.md#공통-정책-실행기)
+
 ## 실행 모드
 
 | 모드 | 역할 |

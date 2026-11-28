@@ -1,10 +1,43 @@
-# 기존 정책 추론
+# 정책 추론
 
-Taem22n의 2026-11-25 체크포인트 3종은 [W14 모델별 작업과 실행 명령](inference-w14.md)을 참고합니다.
+## 공통 정책 실행기
+
+기본 모델은 [2chan 11월 28일 best](https://huggingface.co/2chan/beverage-smolvla-20261128-best/tree/d68c533b15f6f0a2a889cb9044d93d09253d6a4e)입니다. 커피 가루(`coffee`), 말차라떼 가루(`matcha`), 물(`water`), 머들러 삽입(`insert`), 회수·반납(`retrieve`)을 한 작업씩 실행합니다. W14 3종은 `--model w14-01`, `--model w14-02`, `--model w14-03`으로 선택합니다. [W14 학습 조건](inference-w14.md)
+
+준비된 [LeRobot 환경](dependencies.md)의 저장소 루트에서 실행합니다. 아래 명령은 CMD와 PowerShell에서 같습니다.
+
+```text
+python scripts/infer_policy.py list
+python scripts/infer_policy.py prepare
+python scripts/infer_policy.py check water --offline
+python scripts/infer_policy.py check insert --model w14-03 --offline
+```
+
+`prepare`는 선택 모델과 전체 작업의 `meta/info.json`을 준비합니다. `check`와 `run`은 선택한 작업에 필요한 파일을 자동 준비합니다. 검증된 실행 사본과 다운로드 원본, Hugging Face 로컬 캐시를 우선 확인합니다. 캐시에서 빠진 파일은 고정 revision을 사용해 내려받습니다. 새 실행 사본은 Git 제외 `outputs/policy_inference/`에 저장합니다. `--offline`은 Hub 요청을 막고 필요한 모델 또는 파일을 오류에 표시합니다.
+
+`check`는 모델의 관측·행동 스키마와 장치 설정을 검사합니다. 가중치 로딩과 모터·카메라 연결은 실행 단계에 속합니다. 기본 모델의 시험 조건은 가루·물에서 회색 바닥 마스크, 머들러 작업에서 마스크 탑뷰입니다. 지시문과 영상 조건은 동일 제작자의 이전 정책에서 공개한 기준이며, 이번 학습 원본의 정확한 입력은 확인이 필요합니다. W14 01·02의 물 붓기는 raw, 다른 W14 작업은 masked입니다. 실행 메시지의 탑뷰 조건에 맞춰 OBS 장면을 직접 선택합니다.
+
+[실물 절차](safety.md)에 따라 작업 시작 자세를 준비한 뒤 다음 명령을 실행합니다. 실제 양팔 구동이며 목표 30 FPS와 기본 100초 상한을 적용합니다. `--duration-s`로 상한을 바꿀 수 있습니다. 기존 상대 목표 차이 제한을 적용하고 자동 복귀는 비활성화합니다.
+
+```text
+python scripts/infer_policy.py run water --offline
+```
+
+### 새 모델 등록
+
+[모델 목록](../configs/inference/models.json)은 작업 지시문, 데이터셋의 검증 메타데이터, 모델 출처를 관리합니다. 모델 항목의 `source.kind`는 `local`(준비된 로컬 정책 폴더의 `path`), `hub`(모델 저장소의 `repo_id`·전체 커밋 `revision`), `archive`(고정 Hub 저장소의 `.7z` 파일명·`archive_sha256`·필요 시 `member_dir`) 중 하나입니다. 압축본의 `files`에 전후처리 상태 파일 이름과 SHA-256을 함께 등록합니다. Windows는 7z를 읽는 `tar.exe`, Linux는 `bsdtar`를 사용합니다.
+
+`tasks`에서 모델이 지원하는 작업별로 메타데이터와 탑뷰를 연결합니다. 모델마다 문장이 다르면 작업에 `instruction`을 지정합니다. 로컬 경로는 프로젝트 루트 기준 상대 경로 또는 절대 경로를 받습니다. PC 전용 경로를 작성할 때는 목록을 `configs/local/inference_models.json`으로 복사합니다.
+
+```text
+python scripts/infer_policy.py --catalog configs/local/inference_models.json list
+```
+
+등록 모델은 프로젝트의 관측·행동 규격과 LeRobot 체크포인트 형식을 충족해야 합니다. 런타임에서 별도 토크나이저가 필요한 모델은 오프라인 로딩에 필요한 파일을 준비합니다. 기본 4종은 전체 VLM 가중치를 포함하고 공통 모듈이 로컬 SmolVLM2 설정과 토크나이저를 연결합니다.
 
 현재 `infer`는 로컬 정책을 검사한 뒤 공식 LeRobot 동기 rollout으로 실행합니다. 가루→물→젓기 자동 연결·완료 판정은 없습니다. 학습·최종 추론의 이전 대상과 기준은 [저장소 관리](repository.md#repositories)를 따릅니다.
 
-## 입력과 실행
+## 정책 경로를 직접 지정하는 실행
 
 실행에는 로컬 정책 폴더, 호환 데이터셋, 정확한 task가 필요합니다. 데이터셋은 실행기의 feature 검사에 사용하며 기존 행동을 재생하지 않습니다. 정책의 영상 키 매핑·state/action 순서·단위·정규화·task와 실제 입력을 확인합니다. 키 크기 일치만으로 학습 조건의 일치를 보장하지 않습니다.
 
